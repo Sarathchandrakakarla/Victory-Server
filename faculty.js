@@ -5,6 +5,7 @@ const mysql = require("mysql"); // Use mysql2 for better performance and feature
 const bcrypt = require("bcrypt"); // Use bcrypt directly
 const axios = require("axios");
 const moment = require("moment");
+require("dotenv").config();
 const PORT = 3000;
 const TokenFile = require("./token");
 const fs = require("fs");
@@ -15,11 +16,23 @@ const logger = createLogger({
   transports: [new transports.File({ filename: "activity.log" })],
 });
 // Create a MySQL connection pool
-const pool = mysql.createPool({
+/* const pool = mysql.createPool({
   host: "68.178.145.230",
   user: "kakarla",
   password: "Kscr2004",
   database: "vtest1",
+  connectionLimit: 50,
+  waitForConnections: true,
+  queueLimit: 0,
+  acquireTimeout: 30000,
+  connectTimeout: 10000,
+}); */
+
+const pool = mysql.createPool({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
   connectionLimit: 50,
   waitForConnections: true,
   queueLimit: 0,
