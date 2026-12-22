@@ -102,7 +102,10 @@ app.post("/get_variable", (req, res) => {
         });
 
       if (!Variable) {
-        return res.json({ success: false, message: "Variable should not be empty" });
+        return res.json({
+          success: false,
+          message: "Variable should not be empty",
+        });
       }
 
       connection.query(
@@ -620,7 +623,7 @@ app.post("/faculty_login", async (req, res) => {
 
               try {
                 const accessResponse = await axios.post(
-                  "http://18.61.98.208:3000/faculty/getaccessstatus",
+                  "http://18.61.98.208:" + PORT + "/faculty/getaccessstatus",
                   { Id_No: Username },
                 );
 
@@ -1315,7 +1318,9 @@ app.post("/gethomeworks", (req, res) => {
         return res.json({ success: false, message: err });
       }
       axios
-        .post("http://18.61.98.208:3000/fetchsubjects", { Class: Class })
+        .post("http://18.61.98.208:" + PORT + "/fetchsubjects", {
+          Class: Class,
+        })
         .then((val) => {
           if (!val.data.success) {
             return res.json({ success: false, message: val.data.message });

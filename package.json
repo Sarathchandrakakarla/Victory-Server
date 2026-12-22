@@ -6,8 +6,6 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start:db1": "dotenv -e .env.db1 nodemon app.js",
     "start:db2": "dotenv -e .env.db2 nodemon app.js"
-    "start:db1": "dotenv -e .env.db1 nodemon app.js",
-    "start:db2": "dotenv -e .env.db2 nodemon app.js"
   },
   "author": "",
   "license": "ISC",
